@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Form with Error Dialog</title>
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+
+    input, select {
+      padding: 6px;
+      width: 250px;
+    }
+
+    #error-dialog {
+      display: none;
+    }
+
+    /* Override jQuery UI dialog background to white */
+    /* .ui-dialog.ui-widget-content {
+      background-color: white !important;
+    } */
+  </style>
+</head>
+<body>
+
+  <h2>User Registration</h2>
+  <form id="userForm">
+    <label>Name:</label>
+    <input type="text" id="name">
+
+    <label>Email:</label>
+    <input type="email" id="email">
+
+    <label>Age:</label>
+    <input type="number" id="age">
+
+    <br><br>
+    <button type="submit" id="submitBtn">Submit</button>
+  </form>
+
+  <div id="error-dialog" title="Validation Error">
+    <p id="error-message"></p>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+  <script>
+    $(document).ready(function () {
+      $("#userForm").on("submit", function (e) {
+        e.preventDefault();
+        const name = $("#name").val().trim();
+        const email = $("#email").val().trim();
+        const age = $("#age").val().trim();
+
+        if (name === "" || email === "" || age === "") {
+          $("#error-message").text("All fields are required!");
+          $("#error-dialog").dialog({
+            modal: true,
+            buttons: {
+              OK: function () {
+                $(this).dialog("close");
+              }
+            }
+          });
+          return;
+        }
+
+        // Submit logic here
+        alert("Form submitted!");
+      });
+    });
+  </script>
+</body>
+</html>

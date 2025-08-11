@@ -1,0 +1,58 @@
+/* body {
+  font-family: sans-serif;
+  background: #f5f5f5;
+}
+
+.container {
+  max-width: 500px;
+  margin: 50px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+form input {
+  padding: 10px;
+  margin: 10px 5px;
+  width: calc(100% - 30px);
+}
+
+form button {
+  padding: 10px;
+  width: 100%;
+  background: teal;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+#userList li {
+  margin: 10px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+button.edit, button.delete {
+  margin-left: 5px;
+  padding: 5px;
+} */
+
+
+body {
+  font-family: Arial;
+  padding: 20px;
+}
+form input, textarea, select {
+  margin-bottom: 10px;
+  display: block;
+  width: 300px;
+  padding: 5px;
+}
+button {
+  padding: 6px 12px;
+  cursor: pointer;
+}
+ul {
+  margin-top: 20px;
+}
